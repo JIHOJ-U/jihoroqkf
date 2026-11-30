@@ -95,6 +95,13 @@
     flex-wrap: nowrap;
     width: max-content;
   }
+
+  /* No scrollbar is shown (hidden above) and there's no drag handle, so
+     fade the trailing edge to hint more tabs sit off-screen. */
+  .pf-tabs-scroll {
+    -webkit-mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
+    mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
+  }
 }
 
 .pf-tab {

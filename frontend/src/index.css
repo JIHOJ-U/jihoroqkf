@@ -344,6 +344,39 @@ button {
   font-family: inherit;
 }
 
+/* === Global press feedback ===
+   Every button/CTA squashes down on press (anticipation + squash &
+   stretch) and springs back with a slight overshoot on release
+   (follow-through), both fast (snappy timing). Component-level :hover
+   transforms (translateY lifts etc.) take precedence while held, so this
+   only fills in buttons that had no feedback at all. touch-action removes
+   the ~300ms mobile tap delay (Doherty threshold: input should feel
+   instant). Skipped entirely for reduced-motion users. */
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  [class*="btn"],
+  [class*="-cta"],
+  [class*="chip"] {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  button:active,
+  [class*="btn"]:active,
+  [class*="-cta"]:active,
+  [class*="chip"]:active {
+    transform: scale(0.96);
+    transition: transform 0.08s ease-out;
+  }
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
 input, textarea, select {
   font-family: inherit;
   outline: none;

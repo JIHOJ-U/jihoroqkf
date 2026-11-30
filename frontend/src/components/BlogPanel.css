@@ -2,20 +2,41 @@
   margin-top: 32px;
 }
 
-.blog-panel-loading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 60px 0;
+/* Skeleton loading — holds the card grid's shape so the layout doesn't
+   jump once posts arrive (skeleton beats a spinner when the final shape
+   is already known). */
+.blog-card--skel {
+  pointer-events: none;
 }
 
-.blog-spinner {
-  width: 28px;
-  height: 28px;
-  border: 3px solid var(--border);
-  border-top-color: #03c75a;
-  border-radius: 50%;
-  animation: gh-spin 0.8s linear infinite;
+.blog-skel-icon,
+.blog-skel-line {
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--bg-secondary) 25%, var(--bg-hover) 50%, var(--bg-secondary) 75%);
+  background-size: 200% 100%;
+  animation: blog-shimmer 1.4s ease-in-out infinite;
+}
+
+.blog-skel-icon {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+}
+
+.blog-skel-line {
+  height: 14px;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+
+.blog-skel-line--short {
+  width: 50%;
+  margin-bottom: 0;
+}
+
+@keyframes blog-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
 
 .blog-panel-header {

@@ -27,8 +27,24 @@ function BlogPanel() {
 
   if (loading) {
     return (
-      <div className="blog-panel-loading">
-        <div className="blog-spinner" />
+      <div className="blog-panel">
+        <div className="blog-panel-header">
+          <div>
+            <span className="section-label">LATEST POSTS</span>
+            <h3>{c.heading}</h3>
+          </div>
+        </div>
+        <div className="blog-grid">
+          {[1, 2, 3].map(i => (
+            <div key={i} className="blog-card blog-card--skel">
+              <div className="blog-skel-icon" />
+              <div className="blog-card-body">
+                <div className="blog-skel-line" />
+                <div className="blog-skel-line blog-skel-line--short" />
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     );
   }

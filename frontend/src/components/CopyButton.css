@@ -22,6 +22,15 @@
   width: 28px;
   height: 28px;
   font-size: 0.85rem;
+  position: relative;
+}
+
+/* Fitts's law: keep the visible chip small but give it a 44px tap target
+   via an invisible expanded hit area, instead of blowing up the icon. */
+.copy-btn--sm::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
 }
 
 .copy-btn--md {
