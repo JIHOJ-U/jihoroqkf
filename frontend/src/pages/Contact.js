@@ -73,6 +73,19 @@ const NAME_REGEX = /^[가-힣ㄱ-ㅎㅏ-ㅣa-zA-Z\s]*$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const EMPTY = { name: '', contact: '', description: '', website: '' };
 
+// Live dash-formatting for the combined phone-or-email "contact" field.
+// Only kicks in once the input is digits-only and starts with a Korean
+// mobile prefix (01x) — anything else (email, landline) is left as typed,
+// so e.g. a student-id email like "01012345@school.ac.kr" is untouched.
+function formatContactValue(value) {
+  const stripped = value.replace(/[-\s]/g, '');
+  if (!/^01\d*$/.test(stripped)) return value;
+  const digits = stripped.slice(0, 11);
+  if (digits.length < 4) return digits;
+  if (digits.length < 8) return `${digits.slice(0, 3)}-${digits.slice(3)}`;
+  return `${digits.slice(0, 3)}-${digits.slice(3, 7)}-${digits.slice(7)}`;
+}
+
 // One "contact" box accepts a phone number or an email; split it for the API.
 function parseContact(value) {
   const v = value.trim();
@@ -117,7 +130,8 @@ function Contact() {
   const handleChange = (e) => {
     const { name, value } = e.target;
     if (name === 'name' && !NAME_REGEX.test(value)) return;
-    setForm((prev) => ({ ...prev, [name]: value }));
+    const next = name === 'contact' ? formatContactValue(value) : value;
+    setForm((prev) => ({ ...prev, [name]: next }));
     if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }));
   };
 
