@@ -73,4 +73,9 @@
   <url><loc>https://홈페이지공방.kr/portfolio/34bea9b8-3802-4c91-8bd9-e1f7f8b01ca2</loc><priority>0.7</priority></url>
   <url><loc>https://홈페이지공방.kr/portfolio/90b25ebd-da6a-4870-99bb-c21088c5ea6b</loc><priority>0.7</priority></url>
   <url><loc>https://홈페이지공방.kr/portfolio/eda0af51-44e5-40b7-b731-361e2d2a902f</loc><priority>0.7</priority></url>
+
+  <!-- Blog detail pages -->
+  <url><loc>https://홈페이지공방.kr/blog/why-semantic-color-system</loc><priority>0.6</priority></url>
+  <url><loc>https://홈페이지공방.kr/blog/multi-step-inquiry-form</loc><priority>0.6</priority></url>
+  <url><loc>https://홈페이지공방.kr/blog/channel-talk-integration</loc><priority>0.6</priority></url>
 </urlset>
