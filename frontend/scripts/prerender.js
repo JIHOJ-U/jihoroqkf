@@ -97,11 +97,16 @@ function replaceAttr(html, matchPrefix, value) {
 }
 
 function buildPage(template, { urlPath, title, description, image }) {
+  // Render only serves this file (build/<urlPath>/index.html) for a request
+  // that already ends in "/" (render.yaml redirects the bare React Router
+  // URL there first) — so the self-referencing canonical/og:url must be the
+  // trailing-slash form, the one actually reachable without a redirect hop.
+  const canonicalPath = urlPath.endsWith('/') ? urlPath : `${urlPath}/`;
   let html = template;
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(title)}</title>`);
   html = replaceAttr(html, '<meta name="title" content="', title);
   html = replaceAttr(html, '<meta name="description" content="', description);
-  html = replaceAttr(html, '<meta property="og:url" content="', SITE_ORIGIN + urlPath);
+  html = replaceAttr(html, '<meta property="og:url" content="', SITE_ORIGIN + canonicalPath);
   html = replaceAttr(html, '<meta property="og:title" content="', title);
   html = replaceAttr(html, '<meta property="og:description" content="', description);
   html = replaceAttr(html, '<meta name="twitter:title" content="', title);
@@ -121,7 +126,7 @@ function buildPage(template, { urlPath, title, description, image }) {
   const robotsIdx = html.indexOf(robotsMarker);
   if (robotsIdx !== -1) {
     const closeIdx = html.indexOf('>', robotsIdx) + 1;
-    const canonicalTag = `<link rel="canonical" href="${escapeHtml(SITE_ORIGIN + urlPath)}" />`;
+    const canonicalTag = `<link rel="canonical" href="${escapeHtml(SITE_ORIGIN + canonicalPath)}" />`;
     html = html.slice(0, closeIdx) + canonicalTag + html.slice(closeIdx);
   } else {
     console.warn(`[prerender] WARNING: robots marker not found, no canonical written for ${urlPath} — index.html template may have changed`);
