@@ -41,9 +41,14 @@ const COPY = {
     locked: '잠금 해제하려면 탐색해보세요',
     valuesTitle: '핵심 가치',
     valueDescs: [
-      '최신 기술 트렌드를 반영한 최적의 기술 스택을 제안합니다.',
-      '일정과 품질을 철저히 관리하며 프로젝트를 완수합니다.',
-      '투명한 진행 상황 공유와 적극적인 커뮤니케이션을 합니다.',
+      '사이트가 빠르고 안정적으로 돌아가도록, 상황에 맞는 방식으로 만듭니다.',
+      '약속한 일정과 품질을 끝까지 책임지고 지킵니다.',
+      '진행 상황을 숨김없이 공유하고, 연락하면 빠르게 답합니다.',
+    ],
+    valueTags: [
+      ['빠른 로딩', '모바일 최적화', '안정적 운영', '꼼꼼한 코드'],
+      ['정시 납품', '오픈 전 전수 테스트', '직접 검수', 'A/S 대응'],
+      ['카톡 소통', '진행 상황 공유', '정기 보고', '빠른 답변'],
     ],
     processTitle: '작업 프로세스', processDesc: '상담부터 배포까지, 검증된 4단계 파이프라인',
     exploreTitle: '명령어로 둘러보세요', exploreDescPre: '직접 입력하거나 칩을 클릭해 Dev.Vibe를 탐색해보세요. ', exploreDescPost: ' 부터 시작.',
@@ -64,9 +69,14 @@ const COPY = {
     locked: 'Keep exploring to unlock',
     valuesTitle: 'Core Values',
     valueDescs: [
-      'I propose the optimal tech stack that reflects the latest trends.',
-      'I rigorously manage schedule and quality to see projects through.',
-      'I share transparent progress and communicate proactively.',
+      'I build whatever keeps your site fast and stable for your situation.',
+      'I keep the schedule and quality I promised, all the way through.',
+      'I share progress openly and reply quickly when you reach out.',
+    ],
+    valueTags: [
+      ['Fast loading', 'Mobile-first', 'Reliable hosting', 'Clean code'],
+      ['On-time delivery', 'Tested pre-launch', 'Careful review', 'Post-launch support'],
+      ['Real-time chat', 'Shared progress', 'Regular updates', 'Quick replies'],
     ],
     processTitle: 'Work Process', processDesc: 'A proven 4-step pipeline from consultation to deployment',
     exploreTitle: 'Explore by command', exploreDescPre: 'Type a command or click a chip to explore Dev.Vibe. Start with ', exploreDescPost: '.',
@@ -96,19 +106,19 @@ function About() {
     {
       title: 'EXPERTISE',
       desc: c.valueDescs[0],
-      tags: ['React 18', 'TypeScript', 'Node 20', 'AWS'],
+      tags: c.valueTags[0],
       calibration: 96,
     },
     {
       title: 'COMMITMENT',
       desc: c.valueDescs[1],
-      tags: ['On-time', 'CI/CD', 'Code Review', 'QA'],
+      tags: c.valueTags[1],
       calibration: 99,
     },
     {
       title: 'DIALOGUE',
       desc: c.valueDescs[2],
-      tags: ['Slack', 'Notion', 'Stand-up', 'Async'],
+      tags: c.valueTags[2],
       calibration: 94,
     },
   ];
@@ -164,6 +174,36 @@ function About() {
               </div>
             </motion.div>
           </div>
+        </div>
+      </section>
+
+      {/* Values — client trust content comes first, ahead of the developer-flex
+          cluster (skills/GitHub/terminal/trophies) below. */}
+      <section className="values-section">
+        <div className="container">
+          <motion.div className="section-header" variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <span className="section-label">VALUES</span>
+            <h2 className="section-title">{c.valuesTitle}</h2>
+          </motion.div>
+          <div className="values-grid">
+            {values.map((val, i) => (
+              <motion.div key={i} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={i}>
+                <ValueChip index={i} {...val} />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className="about-process-section">
+        <div className="container">
+          <motion.div className="section-header" variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
+            <span className="section-label">PROCESS</span>
+            <h2 className="section-title">{c.processTitle}</h2>
+            <p className="section-desc">{c.processDesc}</p>
+          </motion.div>
+          <ProcessPipeline />
         </div>
       </section>
 
@@ -237,35 +277,6 @@ function About() {
               );
             })}
           </div>
-        </div>
-      </section>
-
-      {/* Values */}
-      <section className="values-section">
-        <div className="container">
-          <motion.div className="section-header" variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-            <span className="section-label">VALUES</span>
-            <h2 className="section-title">{c.valuesTitle}</h2>
-          </motion.div>
-          <div className="values-grid">
-            {values.map((val, i) => (
-              <motion.div key={i} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={i}>
-                <ValueChip index={i} {...val} />
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Process */}
-      <section className="about-process-section">
-        <div className="container">
-          <motion.div className="section-header" variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}>
-            <span className="section-label">PROCESS</span>
-            <h2 className="section-title">{c.processTitle}</h2>
-            <p className="section-desc">{c.processDesc}</p>
-          </motion.div>
-          <ProcessPipeline />
         </div>
       </section>
 
