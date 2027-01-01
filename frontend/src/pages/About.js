@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { HiArrowRight, HiUpload, HiChevronLeft, HiChevronRight } from 'react-icons/hi';
+import { HiArrowRight } from 'react-icons/hi';
 import { FaReact, FaNodeJs, FaPython, FaVuejs, FaGitAlt, FaHtml5, FaCss3Alt, FaNpm } from 'react-icons/fa';
 import { SiJavascript } from 'react-icons/si';
 import ValueChip from '../components/ValueChip';
@@ -23,7 +23,7 @@ const fadeUp = {
   })
 };
 
-const PROFILE_IMAGES = ['/jiho.jpg', '/jiho2.jpg'];
+const LOGO_IMAGE = '/devvibelogo.jpg';
 
 const COPY = {
   ko: {
@@ -35,8 +35,6 @@ const COPY = {
       { num: '3+', label: '경력 (년)' },
       { num: '99%', label: '만족도' },
     ],
-    addPhoto: '사진 추가', prev: '이전', next: '다음',
-    photoAlt: (n) => `프로필 ${n}`, photoDot: (n) => `사진 ${n}`,
     skillsTitle: '기술 스택', skillsDesc: '실제로 다루는 프론트엔드·백엔드 스택',
     activityTitle: '개발 활동', activityDesc: '실제 개발 활동과 기술 글을 통해 꾸준히 성장하고 있습니다.',
     trophyTitle: '트로피 룸', trophyPre: '사이트를 탐색하며 발견한 이스터에그들. ', trophyPost: ' 달성',
@@ -60,8 +58,6 @@ const COPY = {
       { num: '3+', label: 'Years exp.' },
       { num: '99%', label: 'Satisfaction' },
     ],
-    addPhoto: 'Add photo', prev: 'Previous', next: 'Next',
-    photoAlt: (n) => `Profile ${n}`, photoDot: (n) => `Photo ${n}`,
     skillsTitle: 'Tech Stack', skillsDesc: 'The stack I actually build with, front to back',
     activityTitle: 'Developer Activity', activityDesc: 'Growing steadily through real development work and technical writing.',
     trophyTitle: 'Trophy Room', trophyPre: 'Easter eggs found while exploring the site. ', trophyPost: ' unlocked',
@@ -82,32 +78,7 @@ function About() {
   const { lang, t } = useLanguage();
   const c = COPY[lang] || COPY.ko;
   const mission = t.about?.mission;
-  const [extraImages, setExtraImages] = useState([]);
-  const [slideIndex, setSlideIndex] = useState(0);
   const { unlocked, totalCount, unlockedCount } = useAchievement();
-
-  const allImages = [...PROFILE_IMAGES, ...extraImages];
-
-  const handleImageUpload = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = (event) => setExtraImages(prev => [...prev, event.target.result]);
-      reader.readAsDataURL(file);
-    }
-  };
-
-  // Auto slide every 4s
-  useEffect(() => {
-    if (allImages.length <= 1) return;
-    const timer = setInterval(() => {
-      setSlideIndex(i => (i + 1) % allImages.length);
-    }, 4000);
-    return () => clearInterval(timer);
-  }, [allImages.length]);
-
-  const goPrev = () => setSlideIndex(i => (i - 1 + allImages.length) % allImages.length);
-  const goNext = () => setSlideIndex(i => (i + 1) % allImages.length);
 
   const skills = [
     { icon: <SiJavascript />, name: 'JavaScript', color: '#F7DF1E' },
@@ -185,51 +156,8 @@ function About() {
             <motion.div className="about-hero-photo" variants={fadeUp} initial="hidden" animate="visible" custom={2}>
               <div className="photo-frame">
                 <div className="photo-slider">
-                  <AnimatePresence mode="wait">
-                    <motion.img
-                      key={slideIndex}
-                      src={allImages[slideIndex]}
-                      alt={c.photoAlt(slideIndex + 1)}
-                      className="photo-img"
-                      initial={{ opacity: 0, scale: 1.05 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.97 }}
-                      transition={{ duration: 0.6, ease: [0.4, 0, 0.2, 1] }}
-                    />
-                  </AnimatePresence>
-
-                  {allImages.length > 1 && (
-                    <>
-                      <button type="button" className="photo-nav photo-nav--prev" onClick={goPrev} aria-label={c.prev}>
-                        <HiChevronLeft />
-                      </button>
-                      <button type="button" className="photo-nav photo-nav--next" onClick={goNext} aria-label={c.next}>
-                        <HiChevronRight />
-                      </button>
-
-                      <div className="photo-dots">
-                        {allImages.map((_, i) => (
-                          <button
-                            key={i}
-                            type="button"
-                            className={`photo-dot ${i === slideIndex ? 'active' : ''}`}
-                            onClick={() => setSlideIndex(i)}
-                            aria-label={c.photoDot(i + 1)}
-                          />
-                        ))}
-                      </div>
-
-                      <div className="photo-counter">
-                        {String(slideIndex + 1).padStart(2, '0')} / {String(allImages.length).padStart(2, '0')}
-                      </div>
-                    </>
-                  )}
+                  <img src={LOGO_IMAGE} alt="Dev.Vibe" className="photo-img photo-img--logo" />
                 </div>
-
-                <label className="photo-change">
-                  <HiUpload /> {c.addPhoto}
-                  <input type="file" accept="image/*" onChange={handleImageUpload} hidden />
-                </label>
 
                 <div className="photo-deco photo-deco--1" />
                 <div className="photo-deco photo-deco--2" />
