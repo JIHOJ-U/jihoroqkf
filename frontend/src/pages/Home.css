@@ -1,6 +1,10 @@
-/* ===== Hero Full Screen — IDE editor card focal point ===== */
+/* ===== Hero Full Screen ===== */
 .home {
   position: relative;
+  /* Home-only accent override: swaps the site's indigo for a flatter blue,
+     scoped to this page's subtree so About/Portfolio/Contact keep indigo. */
+  --accent: #1a4be0;
+  --accent-hover: #1640be;
 }
 
 /* Two-column lead: [headline/subtitle/CTA] carries the first impression,
@@ -85,7 +89,7 @@
     justify-content: center;
   }
 
-  .hero-card--compact {
+  .hero-proof {
     justify-self: center;
   }
 }
@@ -136,434 +140,51 @@
   border: 0;
 }
 
-/* ===== Editor Card — supporting "proof" visual beside the headline ===== */
-.hero-card {
-  width: clamp(320px, 72vw, 880px);
-  background: rgba(15, 17, 23, 0.92);
-  border: 1px solid rgba(99, 102, 241, 0.28);
-  border-radius: 14px;
-  box-shadow:
-    0 24px 64px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(255, 255, 255, 0.02) inset;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  overflow: hidden;
-  font-family:
-    'SFMono-Regular', ui-monospace, 'JetBrains Mono', 'Fira Code',
-    Menlo, Consolas, 'Courier New', monospace;
-  pointer-events: auto;
-  /* VS Code-style 2-column grid: 180px sidebar + flexible editor area.
-     The title bar spans both columns, then the editor column stacks
-     tabs / body / status bar inside the right cell. */
-  display: grid;
-  grid-template-columns: 180px 1fr;
-  grid-template-rows: auto auto 1fr auto;
-  grid-template-areas:
-    "bar     bar"
-    "sidebar tabs"
-    "sidebar body"
-    "sidebar status";
-}
-
-/* Scaled down + lighter shadow so the card reads as a supporting visual
-   next to the headline, not the dominant hero element. */
-.hero-card--compact {
+/* ===== Hero proof — collage of real, shipped project screenshots beside
+   the headline (replaces the old IDE editor-card visual). ===== */
+.hero-proof {
+  position: relative;
   width: 100%;
   max-width: 500px;
-  grid-template-columns: 110px 1fr;
-  border-radius: 12px;
-  box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.35),
-    0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  height: 420px;
 }
 
-.hero-card--compact .hero-card__sidebar {
-  width: 110px;
-  padding: 12px 10px;
-}
-
-.hero-card--compact .hero-card__body {
-  grid-template-columns: 34px 1fr;
-  font-size: 12px;
-}
-
-.hero-card--compact .hero-card__gutter {
-  padding: 0 8px 0 0;
-}
-
-.hero-card--compact .hero-card__code {
-  padding: 0 14px;
-}
-
-.hero-card__bar,
-.hero-card__header { grid-area: bar; }
-.hero-card__sidebar { grid-area: sidebar; }
-.hero-card__tabs { grid-area: tabs; }
-.hero-card__body { grid-area: body; }
-.hero-card__statusbar { grid-area: status; }
-
-/* Light theme: card stays dark by design (mirrors IntroLoader; dark-on-light
-   has even higher contrast than dark-on-dark, so this is a deliberate a11y choice). */
-html[data-theme="light"] .hero-card {
-  box-shadow: 0 20px 48px rgba(15, 17, 23, 0.18);
-}
-
-/* macOS-style title bar with traffic-light dots + centered filename. */
-.hero-card__bar,
-.hero-card__header {
-  display: flex;
-  align-items: center;
-  padding: 12px 16px;
-  background: rgba(0, 0, 0, 0.25);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  position: relative;
-  min-height: 38px;
-}
-
-.hero-card__dots {
-  display: flex;
-  gap: 8px;
-}
-
-.hero-card__dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  display: inline-block;
-}
-
-.hero-card__dot--r,
-.hero-card__dot--red {
-  background: #ff5f57;
-}
-
-.hero-card__dot--y,
-.hero-card__dot--yellow {
-  background: #febc2e;
-}
-
-.hero-card__dot--g,
-.hero-card__dot--green {
-  background: #28c840;
-}
-
-.hero-card__title {
+.hero-proof__img {
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.55);
-  font-family:
-    'SFMono-Regular', ui-monospace, 'JetBrains Mono', 'Fira Code',
-    Menlo, Consolas, 'Courier New', monospace;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 48px -16px rgba(0, 0, 0, 0.55);
 }
 
-/* Code body: 2-column grid (line-number gutter + code). */
-.hero-card__body {
-  display: grid;
-  grid-template-columns: 56px 1fr;
-  font-size: 14px;
-  line-height: 1.7;
-  padding: 18px 0;
-  color: #e8eaf0;
-  font-family:
-    'SFMono-Regular', ui-monospace, 'JetBrains Mono', 'Fira Code',
-    Menlo, Consolas, 'Courier New', monospace;
-}
+.hero-proof__img--1 { width: 62%; height: 62%; top: 0; right: 0; z-index: 2; }
+.hero-proof__img--2 { width: 46%; height: 40%; top: 6%; left: 0; z-index: 3; transform: rotate(-4deg); }
+.hero-proof__img--3 { width: 44%; height: 38%; bottom: 0; right: 6%; z-index: 4; transform: rotate(3deg); }
+.hero-proof__img--4 { width: 38%; height: 30%; bottom: 4%; left: 4%; z-index: 1; transform: rotate(-2deg); }
 
-.hero-card__gutter {
-  background: rgba(255, 255, 255, 0.04);
-  border-right: 1px solid rgba(255, 255, 255, 0.04);
-  padding: 0 12px 0 0;
-  text-align: right;
-  color: rgba(255, 255, 255, 0.28);
-  user-select: none;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Each gutter cell matches the corresponding code line's height so numbers
-   stay perfectly aligned with the code rows in the sibling grid column. */
-.hero-card__line-num {
-  display: block;
-  min-height: 1.7em;
-  line-height: 1.7;
-}
-
-.hero-card__code {
-  padding: 0 20px;
-  color: #e8eaf0;
-  white-space: pre;
-  overflow-x: auto;
-}
-
-.hero-card__line {
-  display: block;
-  min-height: 1.7em;
-}
-
-/* Syntax-highlight tokens used by renderTokens() inside the hero card. */
-.tok-comment {
-  color: #94a3b8;
-  font-style: italic;
-}
-
-.tok-keyword {
-  color: #c084fc;
-}
-
-.tok-string {
-  color: #34d399;
-}
-
-.tok-number {
-  color: #fde047;
-}
-
-.tok-punct {
-  color: #e2e8f0;
-}
-
-.tok-prop {
-  color: #93c5fd;
-}
-
-/* Blinking caret pinned to the last `};` line after the typewriter completes. */
-.hero-card__caret {
-  display: inline-block;
-  width: 8px;
-  height: 1em;
-  background: #c084fc;
-  margin-left: 4px;
-  vertical-align: -2px;
-  animation: heroCaretBlink 1s steps(2) infinite;
-}
-
-@keyframes heroCaretBlink {
-  50% { opacity: 0; }
-}
-
-/* ===== Sidebar — VS Code-style file explorer (desktop only) ===== */
-.hero-card__sidebar {
-  width: 180px;
-  padding: 14px 12px;
-  background: rgba(0, 0, 0, 0.20);
-  border-right: 1px solid rgba(255, 255, 255, 0.06);
-  overflow: hidden;
-}
-
-.hero-card__sidebar-label {
-  font-size: 10px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.4);
-  font-weight: 600;
-  margin-bottom: 6px;
-}
-
-.hero-card__sidebar-project {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 11.5px;
+.hero-proof__pin {
+  position: absolute;
+  z-index: 5;
+  left: 2%;
+  bottom: 36%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.72rem;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.78);
-  letter-spacing: 0.04em;
-  padding: 2px 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px -8px rgba(26, 75, 224, 0.55);
 }
 
-.hero-card__sidebar-chev {
-  font-size: 10px;
-  color: rgba(255, 255, 255, 0.5);
-}
-
-.hero-card__sidebar-folder {
-  margin-top: 8px;
-}
-
-.hero-card__sidebar-folder-name {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.62);
-  padding: 3px 6px;
-}
-
-.hero-card__sidebar-icon {
-  font-size: 11px;
-  line-height: 1;
-}
-
-.hero-card__sidebar-file {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 6px 4px 22px;
-  font-size: 12px;
-  color: #c7cad1;
-  cursor: pointer;
-  border-left: 2px solid transparent;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.hero-card__sidebar-file:hover {
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.hero-card__sidebar-file:focus-visible {
-  outline: 1px solid rgba(99, 102, 241, 0.6);
-  outline-offset: -1px;
-}
-
-.hero-card__sidebar-file--active {
-  background: rgba(99, 102, 241, 0.18);
-  border-left-color: #6366f1;
-  color: #fff;
-}
-
-.hero-card__sidebar-file--static {
-  cursor: default;
-  color: rgba(199, 202, 209, 0.55);
-}
-
-.hero-card__sidebar-file--static:hover {
-  background: transparent;
-}
-
-/* ===== Tab bar — switchable file tabs ===== */
-.hero-card__tabs {
-  display: flex;
-  align-items: stretch;
-  background: rgba(0, 0, 0, 0.18);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.hero-card__tabs::-webkit-scrollbar { display: none; }
-
-.hero-card__tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  font-family: inherit;
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.55);
-  background: transparent;
-  border: 0;
-  border-top: 2px solid transparent;
-  border-right: 1px solid rgba(255, 255, 255, 0.05);
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-  white-space: nowrap;
-}
-
-.hero-card__tab:hover {
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.hero-card__tab--active {
-  background: rgba(255, 255, 255, 0.06);
-  color: #e8eaf0;
-  border-top-color: #6366f1;
-  /* Fuse with code body — the negative margin masks the row's border-bottom. */
-  margin-bottom: -1px;
-  padding-bottom: 9px;
-}
-
-.hero-card__tab-icon {
-  color: #93c5fd;
-  font-size: 11px;
-}
-
-/* ===== Status bar — VS Code style ===== */
-.hero-card__statusbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 4px 14px;
-  min-height: 28px;
-  background: linear-gradient(90deg, #2c3aa5 0%, #3b3a8a 100%);
-  color: #fff;
-  font-size: 11.5px;
-  font-family: inherit;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.hero-card__status-left,
-.hero-card__status-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-
-.hero-card__status-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  opacity: 0.92;
-  white-space: nowrap;
-}
-
-.hero-card__status-glyph {
-  font-size: 12px;
-  line-height: 1;
-}
-
-.hero-card__status-divider {
-  width: 1px;
-  height: 14px;
-  background: rgba(255, 255, 255, 0.22);
-  display: inline-block;
-}
-
-.hero-card__status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  display: inline-block;
-}
-
-.hero-card__status-dot--err {
-  background: #ef4444;
-}
-
-.hero-card__status-dot--live {
-  background: #34d399;
-  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7);
-  animation: heroStatusPulse 2s ease-in-out infinite;
-}
-
-.hero-card__status-item--sync {
-  animation: heroStatusSpin 6s linear infinite;
-  display: inline-block;
-}
-
-@keyframes heroStatusPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55); }
-  50%      { box-shadow: 0 0 0 5px rgba(52, 211, 153, 0); }
-}
-
-@keyframes heroStatusSpin {
-  to { transform: rotate(360deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-card__status-dot--live,
-  .hero-card__status-item--sync {
-    animation: none;
+@media (max-width: 1080px) {
+  .hero-proof {
+    max-width: 420px;
+    height: 320px;
   }
 }
 
-/* ===== CTA row beneath the card ===== */
-.hero-ctas,
-.hero-card__cta {
+/* ===== CTA row beneath the headline ===== */
+.hero-ctas {
   display: flex;
   gap: 16px;
   align-items: center;
@@ -571,8 +192,7 @@ html[data-theme="light"] .hero-card {
   margin-top: 8px;
 }
 
-.hero-cta,
-.hero-card__cta-btn {
+.hero-cta {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -586,29 +206,25 @@ html[data-theme="light"] .hero-card {
   transition: var(--transition);
 }
 
-.hero-cta--primary,
-.hero-card__cta-btn--primary {
-  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+.hero-cta--primary {
+  background: var(--accent);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+  box-shadow: 0 8px 24px rgba(26, 75, 224, 0.35);
 }
 
-.hero-cta--primary:hover,
-.hero-card__cta-btn--primary:hover {
+.hero-cta--primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 12px 32px rgba(99, 102, 241, 0.45);
+  box-shadow: 0 12px 32px rgba(26, 75, 224, 0.45);
 }
 
-.hero-cta--secondary,
-.hero-card__cta-btn--secondary {
+.hero-cta--secondary {
   background: transparent;
   color: rgba(255, 255, 255, 0.92);
   border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
-.hero-cta--secondary:hover,
-.hero-card__cta-btn--secondary:hover {
+.hero-cta--secondary:hover {
   background: rgba(255, 255, 255, 0.06);
   border-color: rgba(255, 255, 255, 0.4);
 }
@@ -669,15 +285,8 @@ html[data-theme="light"] .hero-card {
 
 /* ===== Reduced motion: kill hero animations + complex transitions ===== */
 @media (prefers-reduced-motion: reduce) {
-  .hero-card__caret {
-    animation: none;
-    opacity: 1;
-  }
-
   .hero-cta,
-  .hero-card__cta-btn,
-  .hero-cta--primary:hover,
-  .hero-card__cta-btn--primary:hover {
+  .hero-cta--primary:hover {
     transition: none;
     transform: none;
   }
@@ -748,9 +357,9 @@ html[data-theme="light"] .hero-card {
   padding: 6px 16px;
   font-size: 0.78rem;
   font-weight: 600;
-  color: #6366f1;
-  background: rgba(99, 102, 241, 0.08);
-  border: 1px solid rgba(99, 102, 241, 0.15);
+  color: #1a4be0;
+  background: rgba(26, 75, 224, 0.08);
+  border: 1px solid rgba(26, 75, 224, 0.15);
   border-radius: var(--radius-xl);
   letter-spacing: 0.3px;
 }
@@ -796,7 +405,7 @@ html[data-theme="light"] .hero-card {
 }
 
 .view-all:hover {
-  color: #6366f1;
+  color: #1a4be0;
 }
 
 .view-all-icon {
@@ -863,8 +472,8 @@ html[data-theme="light"] .hero-card {
 .service-card:hover {
   background: var(--bg-secondary);
   transform: translateY(-4px);
-  border-color: rgba(99, 102, 241, 0.35);
-  box-shadow: 0 18px 40px -18px rgba(99, 102, 241, 0.3);
+  border-color: rgba(26, 75, 224, 0.35);
+  box-shadow: 0 18px 40px -18px rgba(26, 75, 224, 0.3);
 }
 
 .service-shine {
@@ -873,7 +482,7 @@ html[data-theme="light"] .hero-card {
   left: -100%;
   width: 60%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.06), transparent);
+  background: linear-gradient(90deg, transparent, rgba(26, 75, 224, 0.06), transparent);
   pointer-events: none;
 }
 
@@ -897,7 +506,7 @@ html[data-theme="light"] .hero-card {
 }
 
 .service-card:hover .service-icon {
-  color: #6366f1;
+  color: #1a4be0;
   transform: scale(1.15) rotate(-5deg);
 }
 
@@ -914,10 +523,10 @@ html[data-theme="light"] .hero-card {
   display: inline-block;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #6366f1;
+  color: #1a4be0;
   margin-bottom: 14px;
   padding: 3px 10px;
-  background: rgba(99, 102, 241, 0.08);
+  background: rgba(26, 75, 224, 0.08);
   border-radius: 6px;
 }
 
@@ -1017,7 +626,7 @@ html[data-theme="light"] .hero-card {
 
 .work-card:hover .work-image {
   box-shadow:
-    0 28px 54px -20px rgba(99, 102, 241, 0.30),
+    0 28px 54px -20px rgba(26, 75, 224, 0.30),
     0 8px 20px rgba(15, 23, 42, 0.08);
 }
 
@@ -1103,7 +712,7 @@ html[data-theme="light"] .hero-card {
 }
 
 .work-card:hover .work-client {
-  color: #6366f1;
+  color: #1a4be0;
 }
 
 .work-name {
@@ -1303,14 +912,14 @@ html[data-theme="light"] .hero-card {
   font-family: 'Courier New', monospace;
   font-weight: 700;
   font-size: 6rem;
-  color: rgba(99, 102, 241, 0.22);
+  color: rgba(26, 75, 224, 0.22);
   user-select: none;
   animation: why-float 22s ease-in-out infinite;
 }
 
 .why-symbol--1 { top: 8%; left: 3%; }
-.why-symbol--2 { top: 45%; right: 4%; font-size: 4.5rem; color: rgba(236, 72, 153, 0.25); animation-delay: -8s; }
-.why-symbol--3 { bottom: 8%; left: 6%; font-size: 3.5rem; color: rgba(34, 211, 238, 0.25); animation-delay: -14s; }
+.why-symbol--2 { top: 45%; right: 4%; font-size: 4.5rem; color: rgba(26, 75, 224, 0.16); animation-delay: -8s; }
+.why-symbol--3 { bottom: 8%; left: 6%; font-size: 3.5rem; color: rgba(26, 75, 224, 0.12); animation-delay: -14s; }
 
 @keyframes why-float {
   0%, 100% { transform: translate(0, 0) rotate(0); }
@@ -1335,7 +944,7 @@ html[data-theme="light"] .hero-card {
 }
 
 .why-desc strong {
-  color: #6366f1;
+  color: #1a4be0;
   font-weight: 700;
 }
 
@@ -1364,7 +973,7 @@ html[data-theme="light"] .hero-card {
 }
 
 .compare-row:last-child { border-bottom: none; }
-.compare-row:hover { background: rgba(99, 102, 241, 0.02); }
+.compare-row:hover { background: rgba(26, 75, 224, 0.02); }
 
 .compare-cell {
   padding: 20px 24px;
@@ -1394,7 +1003,7 @@ html[data-theme="light"] .hero-card {
 .compare-cell--builder { background: rgba(0, 0, 0, 0.02); }
 
 .compare-cell--custom {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(139, 92, 246, 0.08));
+  background: rgba(26, 75, 224, 0.08);
   position: relative;
 }
 
@@ -1404,7 +1013,7 @@ html[data-theme="light"] .hero-card {
   top: 0; left: 0;
   width: 100%;
   height: 3px;
-  background: linear-gradient(90deg, #6366f1, #8b5cf6, #ec4899);
+  background: #1a4be0;
 }
 
 .compare-tag {
@@ -1418,14 +1027,14 @@ html[data-theme="light"] .hero-card {
 }
 
 .compare-tag--gray { background: rgba(0, 0, 0, 0.06); color: var(--text-muted); }
-.compare-tag--brand { background: rgba(99, 102, 241, 0.15); color: #6366f1; }
+.compare-tag--brand { background: rgba(26, 75, 224, 0.15); color: #1a4be0; }
 
 .compare-recommended {
   position: absolute;
   top: 12px;
   right: 12px;
   padding: 4px 10px;
-  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  background: #1a4be0;
   color: white;
   font-size: 0.62rem;
   font-weight: 700;
@@ -1435,8 +1044,8 @@ html[data-theme="light"] .hero-card {
 }
 
 @keyframes recommend-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.5); }
-  50% { box-shadow: 0 0 0 8px rgba(99, 102, 241, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(26, 75, 224, 0.5); }
+  50% { box-shadow: 0 0 0 8px rgba(26, 75, 224, 0); }
 }
 
 .compare-cell--feature {
@@ -1447,17 +1056,17 @@ html[data-theme="light"] .hero-card {
   letter-spacing: -0.3px;
 }
 
-.compare-cell--winner { background: rgba(99, 102, 241, 0.05); }
+.compare-cell--winner { background: rgba(26, 75, 224, 0.05); }
 
 .compare-row .compare-cell:last-child {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.06), rgba(139, 92, 246, 0.04));
+  background: rgba(26, 75, 224, 0.05);
   font-weight: 600;
   color: var(--text-primary);
-  border-left: 3px solid rgba(99, 102, 241, 0.4);
+  border-left: 3px solid rgba(26, 75, 224, 0.4);
 }
 
 .compare-row:hover .compare-cell:last-child {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(139, 92, 246, 0.08));
+  background: rgba(26, 75, 224, 0.1);
 }
 
 .compare-mark {
@@ -1512,7 +1121,7 @@ html[data-theme="light"] .hero-card {
   top: 0; left: 0;
   width: 100%;
   height: 4px;
-  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  background: #1a4be0;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.4s ease;
@@ -1520,8 +1129,8 @@ html[data-theme="light"] .hero-card {
 
 .why-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(99, 102, 241, 0.3);
-  box-shadow: 0 16px 36px rgba(99, 102, 241, 0.12);
+  border-color: rgba(26, 75, 224, 0.3);
+  box-shadow: 0 16px 36px rgba(26, 75, 224, 0.12);
 }
 
 .why-card:hover::before { transform: scaleX(1); }
@@ -1531,8 +1140,8 @@ html[data-theme="light"] .hero-card {
   font-family: 'Courier New', monospace;
   font-size: 0.95rem;
   font-weight: 800;
-  color: #6366f1;
-  background: rgba(99, 102, 241, 0.1);
+  color: #1a4be0;
+  background: rgba(26, 75, 224, 0.1);
   padding: 4px 12px;
   border-radius: 6px;
   margin-bottom: 16px;
@@ -1549,7 +1158,7 @@ html[data-theme="light"] .hero-card {
   display: inline-block;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #8b5cf6;
+  color: #1a4be0;
   margin-bottom: 12px;
 }
 
@@ -1570,21 +1179,7 @@ html[data-theme="light"] .hero-card {
   }
 }
 
-/* Below 900px: drop the sidebar — single column stack */
 @media (max-width: 900px) {
-  .hero-card {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "bar"
-      "tabs"
-      "body"
-      "status";
-  }
-
-  .hero-card__sidebar {
-    display: none;
-  }
-
   /* The intro-section 2-col grid (title | ActivityHeatmap) squeezes the
      Korean title into a 1-char-per-line vertical strip at tablet widths.
      Collapse to 1-col from tablet down. */
@@ -1601,37 +1196,8 @@ html[data-theme="light"] .hero-card {
     padding: 80px 16px 96px;
   }
 
-  .hero-card {
-    width: calc(100vw - 32px);
-    max-width: 560px;
-  }
-
-  .hero-card__body {
-    grid-template-columns: 44px 1fr;
-    font-size: 13px;
-    line-height: 1.65;
-    padding: 14px 0;
-  }
-
-  .hero-card__tab {
-    padding: 7px 12px;
-    font-size: 11.5px;
-  }
-
-  .hero-card__statusbar {
-    font-size: 10.5px;
-    padding: 4px 10px;
-    gap: 8px;
-  }
-
-  .hero-card__status-left,
-  .hero-card__status-right {
-    gap: 8px;
-  }
-
-  .hero-card__code {
-    padding: 0 14px;
-    -webkit-overflow-scrolling: touch;
+  .hero-proof {
+    max-width: calc(100vw - 32px);
   }
 
   .hero-line {
@@ -1725,36 +1291,15 @@ html[data-theme="light"] .hero-card {
   }
 }
 
-/* Below 540px, drop the centered filename so the title bar doesn't crowd
-   — keep just the 3 traffic-light dots. */
-@media (max-width: 540px) {
-  .hero-card__title {
-    display: none;
-  }
-
-  .hero-card__statusbar {
-    font-size: 10.5px;
-  }
-
-  /* Hide the encoding column at very narrow widths so the status bar
-     doesn't wrap / overflow horizontally. */
-  .hero-card__status-item--enc,
-  .hero-card__status-divider--enc {
-    display: none;
-  }
-}
-
 /* Below 480px, stack CTAs vertically (primary on top, full-width). */
 @media (max-width: 480px) {
-  .hero-ctas,
-  .hero-card__cta {
+  .hero-ctas {
     flex-direction: column;
     gap: 10px;
     width: 100%;
   }
 
-  .hero-cta,
-  .hero-card__cta-btn {
+  .hero-cta {
     width: 100%;
     justify-content: center;
   }
@@ -1824,7 +1369,7 @@ html[data-theme="light"] .hero-card {
 
   .compare-cell--feature {
     grid-column: 1 / -1;
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(139, 92, 246, 0.06));
+    background: rgba(26, 75, 224, 0.07);
     border-bottom: 1px solid var(--border-light);
     padding: 12px 16px;
   }

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { HiArrowRight, HiCode } from 'react-icons/hi';
 import { getPortfolios, getImageUrl } from '../api';
 import Marquee from '../components/Marquee';
@@ -44,7 +44,6 @@ const scaleIn = {
 function Home() {
   const { t, lang } = useLanguage();
   const [portfolios, setPortfolios] = useState([]);
-  const [activeTabKey, setActiveTabKey] = useState('profile');
   const onSpot = useSpotlight();
   // Above-tablet only. Below this width the heavy / desktop-only sections
   // (viewport tester, trust badges) skip rendering entirely so mobile
@@ -62,10 +61,8 @@ function Home() {
     tagForViewTransition(img, 'pf-hero');
     transitionNavigate(`/portfolio/${id}`);
   };
-  const prefersReducedMotion = useReducedMotion();
   const heroText = t.hero;
   const heroCard = t.hero.heroCard;
-  const activeFile = heroCard.files.find((f) => f.key === activeTabKey) || heroCard.files[0];
 
   useEffect(() => {
     getPortfolios().then(res => setPortfolios(res.data.slice(0, 6))).catch(() => {});
@@ -102,63 +99,6 @@ function Home() {
   }, [t.faq]);
 
   const techLogos = ['React', 'Node.js', 'TypeScript', 'Next.js', 'Python', 'PostgreSQL'];
-
-  // Lightweight syntax highlighter for the editor card lines.
-  // Splits each line into (head, trailing //comment) then tokenizes the head into
-  // strings ("..."), TS keywords, identifiers used as property keys, and punctuation.
-  const KEYWORDS = new Set(['export', 'const', 'let', 'var', 'function', 'return', 'import', 'from', 'as', 'true', 'false', 'null']);
-  const renderTokens = (code) => {
-    if (!code) return null;
-    const commentIdx = code.indexOf('//');
-    const head = commentIdx >= 0 ? code.slice(0, commentIdx) : code;
-    const tail = commentIdx >= 0 ? code.slice(commentIdx) : '';
-    const out = [];
-    let buf = '';
-    const flushPunct = (key) => {
-      if (buf) { out.push(<span key={`p${key}`} className="tok-punct">{buf}</span>); buf = ''; }
-    };
-    let i = 0;
-    while (i < head.length) {
-      const ch = head[i];
-      if (ch === '"') {
-        flushPunct(i);
-        const end = head.indexOf('"', i + 1);
-        const stop = end === -1 ? head.length : end + 1;
-        out.push(<span key={`s${i}`} className="tok-string">{head.slice(i, stop)}</span>);
-        i = stop;
-        continue;
-      }
-      if (/[A-Za-z_$]/.test(ch)) {
-        flushPunct(i);
-        let j = i + 1;
-        while (j < head.length && /[A-Za-z0-9_$]/.test(head[j])) j++;
-        const word = head.slice(i, j);
-        if (KEYWORDS.has(word)) {
-          out.push(<span key={`k${i}`} className="tok-keyword">{word}</span>);
-        } else if (head[j] === ':') {
-          out.push(<span key={`prop${i}`} className="tok-prop">{word}</span>);
-        } else {
-          out.push(<span key={`id${i}`} className="tok-punct">{word}</span>);
-        }
-        i = j;
-        continue;
-      }
-      buf += ch;
-      i++;
-    }
-    flushPunct('end');
-    if (tail) out.push(<span key="cmt" className="tok-comment">{tail}</span>);
-    return out;
-  };
-
-  const lineVariants = {
-    hidden: { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
-    visible: (idx) => ({
-      opacity: 1,
-      clipPath: 'inset(0 0 0 0)',
-      transition: { duration: 0.32, delay: idx * 0.09, ease: [0.25, 0.46, 0.45, 0.94] },
-    }),
-  };
 
   const cardFade = {
     hidden: { opacity: 0, y: 16 },
@@ -230,155 +170,19 @@ function Home() {
             </motion.div>
           </div>
 
-          <motion.figure
-            className="hero-card hero-card--compact"
-            aria-labelledby="hero-card-title"
+          <motion.div
+            className="hero-proof"
             variants={cardFade}
             initial="hidden"
             animate="visible"
+            aria-label={lang === 'ko' ? '실제로 만든 사이트 화면' : 'Screens from sites we actually built'}
           >
-          <div className="hero-card__bar hero-card__header">
-            <div className="hero-card__dots" aria-hidden="true">
-              <span className="hero-card__dot hero-card__dot--red" />
-              <span className="hero-card__dot hero-card__dot--yellow" />
-              <span className="hero-card__dot hero-card__dot--green" />
-            </div>
-            <figcaption id="hero-card-title" className="hero-card__title">
-              {activeFile.name} — {heroCard.headerBar}
-            </figcaption>
-          </div>
-
-          <aside className="hero-card__sidebar" aria-hidden="true">
-            <div className="hero-card__sidebar-label">{heroCard.sidebar.explorerLabel}</div>
-            <div className="hero-card__sidebar-project">
-              <span className="hero-card__sidebar-chev">▾</span>
-              <span>{heroCard.sidebar.projectLabel}</span>
-            </div>
-            {heroCard.sidebar.folders.map((folder) => (
-              <div key={folder.name} className="hero-card__sidebar-folder">
-                <div className="hero-card__sidebar-folder-name">
-                  <span className="hero-card__sidebar-icon">📁</span>
-                  <span>{folder.name}/</span>
-                </div>
-                {folder.files.map((fileName) => {
-                  const matchedFile = heroCard.files.find((f) => f.name === fileName);
-                  const clickable = folder.name === 'src' && matchedFile;
-                  const isActive = clickable && matchedFile.key === activeTabKey;
-                  return (
-                    <div
-                      key={fileName}
-                      className={
-                        'hero-card__sidebar-file' +
-                        (isActive ? ' hero-card__sidebar-file--active' : '') +
-                        (clickable ? '' : ' hero-card__sidebar-file--static')
-                      }
-                      onClick={clickable ? () => setActiveTabKey(matchedFile.key) : undefined}
-                      role={clickable ? 'button' : undefined}
-                      tabIndex={clickable ? 0 : undefined}
-                      onKeyDown={
-                        clickable
-                          ? (e) => {
-                              if (e.key === 'Enter' || e.key === ' ') {
-                                e.preventDefault();
-                                setActiveTabKey(matchedFile.key);
-                              }
-                            }
-                          : undefined
-                      }
-                    >
-                      <span className="hero-card__sidebar-icon">📄</span>
-                      <span>{fileName}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            ))}
-          </aside>
-
-          <div className="hero-card__tabs" role="tablist" aria-label="Editor file tabs">
-            {heroCard.files.map((file) => {
-              const isActive = file.key === activeTabKey;
-              return (
-                <button
-                  key={file.key}
-                  role="tab"
-                  type="button"
-                  aria-selected={isActive}
-                  className={'hero-card__tab' + (isActive ? ' hero-card__tab--active' : '')}
-                  onClick={() => setActiveTabKey(file.key)}
-                >
-                  <span className="hero-card__tab-icon" aria-hidden="true">▤</span>
-                  <span>{file.name}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="hero-card__body" aria-hidden="true">
-            <div className="hero-card__gutter">
-              {activeFile.lines.map((_, idx) => (
-                <div key={idx} className="hero-card__line-num">{idx + 1}</div>
-              ))}
-            </div>
-            <div className="hero-card__code">
-              {activeFile.lines.map((line, idx) => (
-                <motion.span
-                  key={`${activeFile.key}-${idx}`}
-                  className={`hero-card__line hero-card__line--${line.kind}`}
-                  custom={idx}
-                  variants={lineVariants}
-                  initial={prefersReducedMotion ? 'visible' : 'hidden'}
-                  animate="visible"
-                >
-                  {line.kind === 'spacer' || !line.code
-                    ? ' '
-                    : renderTokens(line.code)}
-                  {idx === activeFile.lines.length - 1 && (
-                    <span className="hero-card__caret" aria-hidden="true" />
-                  )}
-                </motion.span>
-              ))}
-            </div>
-          </div>
-
-          <div className="hero-card__statusbar" aria-hidden="true">
-            <div className="hero-card__status-left">
-              <span className="hero-card__status-item hero-card__status-item--branch">
-                <span className="hero-card__status-glyph">⎇</span>
-                {heroCard.statusBar.branch}
-              </span>
-              <span className="hero-card__status-divider" />
-              <span className="hero-card__status-item">
-                <span className="hero-card__status-dot hero-card__status-dot--err" />
-                {heroCard.statusBar.errors}
-              </span>
-              <span className="hero-card__status-item">
-                <span className="hero-card__status-glyph">⚠</span>
-                {heroCard.statusBar.warnings}
-              </span>
-              <span className="hero-card__status-divider" />
-              <span className="hero-card__status-item hero-card__status-item--sync">↻</span>
-            </div>
-            <div className="hero-card__status-right">
-              <span className="hero-card__status-item">
-                Ln {activeFile.lines.length}, Col 3
-              </span>
-              <span className="hero-card__status-divider" />
-              <span className="hero-card__status-item hero-card__status-item--lang">
-                {activeFile.lang}
-              </span>
-              <span className="hero-card__status-divider hero-card__status-divider--enc" />
-              <span className="hero-card__status-item hero-card__status-item--enc">
-                {heroCard.statusBar.encoding}
-              </span>
-              <span className="hero-card__status-divider" />
-              <span className="hero-card__status-item hero-card__status-item--live">
-                <span className="hero-card__status-dot hero-card__status-dot--live" />
-                {heroCard.statusBar.liveLabel}
-              </span>
-            </div>
-          </div>
-          </motion.figure>
+            <img className="hero-proof__img hero-proof__img--1" src="/autowant/1.webp" alt="Autowant" loading="lazy" />
+            <img className="hero-proof__img hero-proof__img--2" src="/carplayauto/1.webp" alt="CarplayAuto" loading="lazy" />
+            <img className="hero-proof__img hero-proof__img--3" src="/sonara/1.png" alt="Sonara" loading="lazy" />
+            <img className="hero-proof__img hero-proof__img--4" src="/qr-order/3.png" alt="QR 테이블 오더" loading="lazy" />
+            <span className="hero-proof__pin">{lang === 'ko' ? '실제로 배포된 화면' : 'Actually shipped'}</span>
+          </motion.div>
         </div>
 
         {/* Circular scroll indicator */}
