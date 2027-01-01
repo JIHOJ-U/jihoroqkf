@@ -131,12 +131,7 @@ function PortfolioCard({ item, index }) {
         <h3 className="pf-card-title">{item.title}</h3>
         {item.client && <p className="pf-card-client">{item.client}</p>}
         <ul className="pf-card-tags">
-          {(item.techStack && item.techStack.length > 0
-            ? item.techStack.slice(0, 3)
-            : [item.category]
-          ).map((tag, ti) => (
-            <li key={ti} className="pf-card-tag">{tag}</li>
-          ))}
+          <li className="pf-card-tag">{item.serviceTag || item.category}</li>
         </ul>
       </Link>
     </motion.li>
@@ -178,7 +173,7 @@ function Portfolio() {
     const extraFromData = Array.from(
       new Set(
         portfolios
-          .map(p => p.category)
+          .map(p => p.serviceTag)
           .filter(Boolean)
           .filter(c => !serviceLabels.includes(c))
       )
@@ -207,8 +202,8 @@ function Portfolio() {
       const s = keyToService[activeKey];
       byCat = portfolios.filter(p => p.category === s.titleKo || p.category === s.title);
     } else {
-      // Raw category string (legacy or custom)
-      byCat = portfolios.filter(p => p.category === activeKey);
+      // Raw service-tag string (client-facing industry/use-case label)
+      byCat = portfolios.filter(p => p.serviceTag === activeKey);
     }
 
     const q = search.trim().toLowerCase();

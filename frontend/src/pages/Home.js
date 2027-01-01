@@ -584,7 +584,7 @@ function Home() {
                       <div className="work-dimmed" />
                       <div className="work-tag-box">
                         <span className="work-tag-text">
-                          {item.techStack.length > 0 ? item.techStack.join(', ') : item.category}
+                          {item.serviceTag || item.category}
                         </span>
                       </div>
                     </div>
