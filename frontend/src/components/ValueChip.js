@@ -101,7 +101,7 @@ function ValueChip({ index, title, desc, tags = [], calibration = 95 }) {
       </div>
 
       <div className="value-chip__body">
-        <span className="value-chip__index">// MODULE_{String(index + 1).padStart(2, '0')}</span>
+        <span className="value-chip__index">{'// MODULE_'}{String(index + 1).padStart(2, '0')}</span>
         <h3 className="value-chip__title">{scrambled}</h3>
         <p className="value-chip__desc">{desc}</p>
       </div>

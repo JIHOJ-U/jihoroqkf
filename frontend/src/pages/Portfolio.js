@@ -13,14 +13,6 @@ import './Portfolio.css';
 const REVEAL_COLORS = ['#6366f1', '#8b5cf6', '#ec4899', '#f43f5e', '#06b6d4', '#10b981'];
 const PF_SEARCH_HINTS = ['반응형 웹', '쇼핑몰', '기업 홈페이지', '관리자 대시보드', 'React', 'Node.js'];
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i = 0) => ({
-    opacity: 1, y: 0,
-    transition: { duration: 0.6, delay: i * 0.06, ease: [0.25, 0.46, 0.45, 0.94] },
-  }),
-};
-
 const PAGE_SIZE = 9;
 
 function getPreviewDomain(item) {
@@ -168,7 +160,6 @@ function Portfolio() {
 
   // Service tabs (key-based) + any extra raw categories found in data
   const tabs = useMemo(() => {
-    const serviceKeys = services.map(s => s.key);
     const serviceLabels = services.flatMap(s => [s.titleKo, s.title]).filter(Boolean);
     const extraFromData = Array.from(
       new Set(

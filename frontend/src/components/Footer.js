@@ -136,7 +136,7 @@ function Footer() {
         </div>
 
         <div className="footer-signature" aria-hidden="true">
-          <span className="fsig-c">//</span>{' '}
+          <span className="fsig-c">{'//'}</span>{' '}
           <span className="fsig-fn">crafted_with</span>
           <span className="fsig-paren">(</span>
           <span className="fsig-str">"React"</span>

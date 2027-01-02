@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  HiChevronRight, HiChevronDown, HiX, HiTerminal, HiViewGrid
+  HiX, HiTerminal, HiViewGrid
 } from 'react-icons/hi';
 import {
   VscChevronRight, VscChevronDown

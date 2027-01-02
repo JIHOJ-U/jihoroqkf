@@ -13,7 +13,6 @@ function BallPitGame({ width = 800, height = 350 }) {
   const mouseRef = useRef({ x: -1000, y: -1000, down: false });
   const scoreRef = useRef(0);
   const [score, setScore] = useState(0);
-  const [particles, setParticles] = useState([]);
   const particlesRef = useRef([]);
   const animRef = useRef(null);
 

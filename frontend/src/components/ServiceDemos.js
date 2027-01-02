@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import {
   HiSearch, HiHeart, HiShoppingCart, HiUserCircle,
-  HiTrendingUp, HiTrendingDown, HiHome, HiChartBar, HiUsers, HiCog,
-  HiInbox, HiBell, HiPlus, HiArrowRight, HiArrowUp, HiArrowDown,
-  HiSparkles, HiCommandLine, HiFolder, HiStar, HiDotsHorizontal,
-  HiCheck, HiClock, HiViewBoards, HiSwitchHorizontal,
+  HiTrendingUp, HiTrendingDown, HiHome, HiChartBar, HiCog,
+  HiInbox, HiBell, HiPlus, HiArrowRight,
+  HiFolder, HiStar, HiDotsHorizontal,
+  HiCheck, HiViewBoards, HiSwitchHorizontal,
 } from 'react-icons/hi';
-import { HiOutlineSparkles, HiOutlineGlobeAlt } from 'react-icons/hi2';
 import './ServiceDemos.css';
 
 /* =========================================================

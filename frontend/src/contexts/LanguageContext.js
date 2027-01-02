@@ -195,7 +195,7 @@ export const translations = {
         {
           key: 'push',
           title: '푸시 알림',
-          desc: '웹에서 \"새 메시지 도착\" 같은 알림을 보내서, 사용자가 다시 들어오게.',
+          desc: '웹에서 "새 메시지 도착" 같은 알림을 보내서, 사용자가 다시 들어오게.',
           tags: ['FCM', 'Web Push', 'OneSignal'],
         },
         {

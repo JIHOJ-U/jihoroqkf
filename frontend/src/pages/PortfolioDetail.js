@@ -333,7 +333,7 @@ function PortfolioDetail() {
             >
               <div className="detail-related-head">
                 <div>
-                  <span className="detail-related-label">// RELATED</span>
+                  <span className="detail-related-label">{'// RELATED'}</span>
                   <h2 className="detail-related-title">{c.relatedTitle}</h2>
                   <p className="detail-related-desc">{c.relatedDesc}</p>
                 </div>

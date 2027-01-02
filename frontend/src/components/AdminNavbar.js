@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
-  HiOutlineViewGrid, HiOutlineCollection, HiOutlineMail,
+  HiOutlineViewGrid, HiOutlineCollection,
   HiOutlineDocumentText, HiOutlineExternalLink, HiOutlineLogout,
 } from 'react-icons/hi';
 import { clearAdminKey } from '../utils/adminSession';
